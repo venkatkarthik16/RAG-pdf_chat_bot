@@ -2,15 +2,31 @@
 
 Ask questions about your PDFs and get answers that cite the page they came from.
 
+**Live demo: https://rag-pdf-chat-bot.onrender.com/app.html**
+
+The demo runs on a free server, so the first visit after a quiet period can take up to a minute to load.
+
+![PageTalk landing page](landing.png)
+
+![PageTalk chat workspace](chat.png)
+
 PDFs are parsed and chunked in the browser and stored in IndexedDB. A question is matched against the chunks by keyword (BM25) and by embedding similarity, the two rankings are merged, and only the best passages are sent to Gemini to write the answer.
 
-## Run it
+## Try the demo
 
-You need Node 20 or newer and a Gemini API key from https://aistudio.google.com/app/apikey.
+1. Open the live demo and go to **Settings**.
+2. Paste your own free Gemini API key from https://aistudio.google.com/app/apikey. It stays in your browser and is not stored on the server.
+3. Upload a PDF and ask a question. Click a citation to read the source passage.
 
-```bash
+Documents, embeddings and chats are saved in your own browser, so other visitors can't see yours.
+
+## Run it on your computer
+
+You need Node 20 or newer and a Gemini API key.
+
+```
 npm install
-cp .env.example .env     # then put your key in .env
+cp .env.example .env     # on Windows: copy .env.example .env
 npm run dev
 ```
 
@@ -25,8 +41,8 @@ There is no build step. `server.js` serves the pages, the browser libraries (idb
 ## How it fits together
 
 ```
-browser                                   local server              Google
--------                                   ------------              ------
+browser                                   server                    Google
+-------                                   ------                    ------
 pdf.js  -> chunkers -> embeddings --------> /api/gemini/embed ------> gemini-embedding-001
                           |
                      IndexedDB (chunks, vectors, chats)
@@ -60,3 +76,8 @@ tests/               node:test unit tests
 - *"No Gemini API key found"*: the key is missing or still the placeholder. Check `.env`, then restart `npm run dev`.
 - *Port in use*: set `PORT=3001` in `.env`.
 - *Request fails with 400 or 404 from Google*: the error text is shown in the toast; usually it is a model name your key cannot use.
+- *"Free tier is not available for this project"*: the key belongs to a Google project without free-tier access. Create a key in a new project at https://aistudio.google.com/app/apikey.
+
+## Author
+
+Venkat Karthik
