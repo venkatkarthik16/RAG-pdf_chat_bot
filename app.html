@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PageTalk — Workspace</title>
+    <meta name="description" content="Workspace for grounded PDF chatting, local vector retrieval, and verification." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/glass.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/chat.css" />
+    <link rel="stylesheet" href="/css/documents.css" />
+    <link rel="stylesheet" href="/css/evaluation.css" />
+    <link rel="stylesheet" href="/css/settings.css" />
+      <script type="importmap">
+      { "imports": { "idb": "/vendor/idb/index.js", "pdfjs-dist": "/vendor/pdfjs/pdf.mjs" } }
+    </script>
+  </head>
+  <body>
+    <!-- Global hidden file input for immediate native OS file explorer trigger -->
+    <input type="file" id="global-pdf-file-input" accept=".pdf,application/pdf" multiple style="display: none;" />
+
+    <div class="app-container">
+      <!-- Left Sidebar (Navigation, New Chat, Session History) -->
+      <aside class="app-sidebar" id="app-sidebar"></aside>
+
+      <!-- Center Main Content Area -->
+      <main class="app-main">
+        <!-- Top Workspace Header -->
+        <header class="app-header">
+          <div class="header-left">
+            <!-- Clicking PageTalk navigates to landing page with 3D box effect -->
+            <a href="index.html" class="pagetalk-brand-box-3d pagetalk-brand-box-3d-sm" id="header-home-link" title="Return to Landing Page">
+              <div class="pagetalk-brand-cube">P</div>
+              <div class="pagetalk-brand-text-wrap">
+                <div class="pagetalk-brand-title">
+                  PageTalk
+                  <span class="pagetalk-brand-pill">Chat</span>
+                </div>
+              </div>
+            </a>
+            <span style="color: var(--text-tertiary); font-size: 0.85rem; margin-left: 6px; font-weight: 500;" id="view-title-text">&bull; Document Chat</span>
+          </div>
+
+          <div class="header-right">
+            <!-- Immediate Upload Trigger -->
+            <button type="button" class="btn btn-primary btn-sm" id="header-upload-btn" title="Upload PDF documents from your computer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Upload PDF</span>
+            </button>
+
+            <!-- Toggle Inspector -->
+            <button type="button" class="btn btn-secondary btn-sm" id="toggle-inspector-btn" title="Toggle Sources & Inspector (Esc)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="15" y1="3" x2="15" y2="21"></line>
+              </svg>
+              <span>Sources</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Center Dynamic View Slot (Chat, Documents, Eval, Settings) -->
+        <div class="view-container" id="view-container"></div>
+      </main>
+
+      <!-- Right Collapsible Panel: Sources and Inspector -->
+      <aside class="app-inspector" id="app-inspector">
+        <div class="inspector-header">
+          <div class="inspector-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Sources &amp; Reader</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm btn-icon" id="close-inspector-btn" title="Collapse Inspector" aria-label="Collapse">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <div class="inspector-body" id="inspector-body">
+          <!-- Page Preview Jump Area -->
+          <div id="pdf-viewer-slot"></div>
+
+          <!-- Retrieved Source Chunks with Highlighted Keywords -->
+          <div id="inspector-chunks-slot"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Main JS Application Entry Point -->
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
